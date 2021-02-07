@@ -20,3 +20,50 @@ How long (in seconds) it takes to reload one shot.
 
 #### `ReloadSound` : `SoundDef` (optional)
 Sound to be played 2 seconds before finishing reloading. This will eventually be more flexible.
+
+## Examples
+
+### Hediff
+```xml
+<HediffDef ParentName="ImplantHediffBase">
+  <defName>RocketArm</defName>
+  <label>rocket arm</label>
+  <labelNoun>a rocket arm</labelNoun>
+  <description>An installed rocket arm.</description>
+  <comps>
+    <li Class="Reloading.HediffCompProperties_Reloadable">
+        <compClass>Reloading.HediffComp_Reloadable</compClass>
+        <MaxShots>1</MaxShots>
+        <AmmoFilter>
+        <categories>
+           <li>RocketAmmo</li>
+        </categories>
+        </AmmoFilter>
+        <ItemsPerShot>1</ItemsPerShot>
+        <ReloadTimePerShot>10</ReloadTimePerShot>
+        <ReloadSound>ReloadRocket</ReloadSound>
+    </li>
+    <li Class="HediffCompProperties_VerbGiver">
+      <verbs>
+        <li>
+          <verbClass>Reloading.Verb_ShootReloadable</verbClass>
+          <hasStandardCommand>true</hasStandardCommand>
+          <defaultProjectile>Bullet_Rocket</defaultProjectile>
+          <forcedMissRadius>0.9</forcedMissRadius>
+          <burstShotCount>1</burstShotCount>
+          <warmupTime>4</warmupTime>
+          <ai_AvoidFriendlyFireRadius>5</ai_AvoidFriendlyFireRadius>
+          <range>35.9</range>
+          <soundCast>InfernoCannon_Fire</soundCast>
+          <soundCastTail>GunTail_Heavy</soundCastTail>
+          <onlyManualCast>true</onlyManualCast>
+          <targetParams>
+            <canTargetLocations>true</canTargetLocations>
+          </targetParams>
+          <muzzleFlashScale>14</muzzleFlashScale>
+        </li>
+      </verbs>
+    </li>
+  </comps>
+</HediffDef>
+```
