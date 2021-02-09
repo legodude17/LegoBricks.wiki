@@ -4,7 +4,7 @@ The Reloading framework lets you make weapons that need to be reloaded, much lik
 Copy `Assemblies/Reloading.dll` into your mods assembly folder, `Defs/Reloading.xml` into your mods def folder, and `Patches/Reloading.xml` into your mods patches folder.
 
 # How to use
-First, change the `verbClass` of whatever verb you want to need to be reloaded to `Reloading.Verb_ShootReloadable`. Next, add `Reloading.CompProperties_Reloadable` to your item (or `Reloading.HediffCompProperties_Reloadable` to your hediff (the properties are the same)). This has the following properties:
+First, change the `verbClass` of whatever verb you want to need to be reloaded to `Reloading.Verb_ShootReloadable`. Next, add `Reloading.CompProperties_Reloadable` to your item (or `Reloading.HediffCompProperties_Reloadable` to your hediff (the properties are the same)). Set the `compClass` to either `Reloading.CompReloadable` for normal use or `Reloading.CompChangeableAmmo` for firing projectiles based on ammo (like mortars) (Hediffs use `Reloading.HediffComp_Reloadable` or `Reloading.HediffComp_ChangeableAmmo`) This has the following properties:
 
 #### `AmmoFilter` : `ThingFilter` (required)
 Same as the `fuelFilter` in `CompRefuelable`, defines what items can be used to reload this.
